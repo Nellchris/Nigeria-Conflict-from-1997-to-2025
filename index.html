@@ -254,16 +254,26 @@ const regions = {
 
 var map = L.map('map').setView([9.5, 8.0], 6);
 
+// Keyless dark basemap (Esri Dark Gray Canvas).
+// Note: CARTO's basemaps.cartocdn.com tiles (dark_all / voyager / light_all)
+// now require a free API key as of late August 2026 and will otherwise show
+// an "API KEY REQUIRED" watermark, so this swaps to Esri's free, keyless
+// dark canvas base + reference/labels layers instead.
 L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
   attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
   maxZoom: 16
+}).addTo(map);
+
+L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 16,
+  pane: 'shadowPane' // keeps reference labels above polygons but below tooltips
 }).addTo(map);
 
 let stateLayer;
 let labelsLayer = L.layerGroup().addTo(map);
 
 // Styles
-function baseStyle() { return { color: "#777", weight: 1, fillOpacity: 0.25 }; }
+function baseStyle() { return { color: "#999", weight: 1, fillOpacity: 0.25 }; }
 function highlightStyle() { return { color: "#b30000", weight: 2, fillColor: "#ff6666", fillOpacity: 0.75 }; }
 
 fetch("https://raw.githubusercontent.com/Nellchris/Nigeria-Conflict-from-1997-to-2025/refs/heads/main/State_EF.geojson")
